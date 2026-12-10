@@ -1,0 +1,51 @@
+# Experiment 1 — LaSt-ViT residual feature fusion into ONE DSANet branch.
+# All configs are identical except experiment.{name,fusion_target,alpha_mode}
+# (checked by tests/test_baseline_consistency.py::test_configs_differ_only_in_fusion).
+experiment:
+  name: exp1_detection_fixed
+  fusion_target: detection        # none | classification | detection
+  alpha_mode: fixed             # fixed | learnable   (ignored when fusion_target = none)
+  alpha_init: 0.1
+  use_extra_projection: false   # must stay false: no nn.Linear / MLP on f_last
+
+features:
+  root: features/openai_vitb16  # cls/ and last98/ (scripts/extract_features.py)
+  clip_model: ViT-B/16          # OpenAI weights, frozen; LaSt K=98, frozen visual.proj
+  last_topk: 98
+
+data:
+  split: sit
+  train: {list: lists/sit_train.csv}
+  val:   {list: lists/sit_val.csv,  gt: lists/gt_sit_val.npy,  gt_segment: lists/gt_segment_sit_val.npy,  gt_label: lists/gt_label_sit_val.npy}
+  test:  {list: lists/sit_test.csv, gt: lists/gt_sit_test.npy, gt_segment: lists/gt_segment_sit_test.npy, gt_label: lists/gt_label_sit_test.npy}
+
+# Original DSANet hyper-parameters (dsanet/mvs1_option.py defaults, written out for the
+# record; tests check they equal the original defaults).
+dsanet:
+  embed_dim: 512
+  visual_length: 256
+  visual_width: 512
+  visual_head: 1
+  visual_layers: 1
+  attn_window: 64
+  prompt_prefix: 10
+  prompt_postfix: 10
+  classes_num: 5
+  max_epoch: 10
+  batch_size: 16
+  lr: 1.0e-4
+  scheduler_rate: 0.1
+  scheduler_milestones: [3, 6, 10]
+  decoder_depth: 8
+  normal_selection_ratio: 0.8
+  num_prototypes: 16
+  DNP_use: true
+  text_adapt_until: 3
+  t_w: 0.1
+  temp: 5.0
+  loss2_weight: 1.1
+
+training:
+  seeds: [234, 235, 236, 237, 238, 239, 240, 241, 242, 243]
+  selection_metric: AP1         # original DSANet criterion, computed on the VALIDATION split
+  eval_clear_text_cache: true   # evaluation-only fix of the original stale text-feature cache

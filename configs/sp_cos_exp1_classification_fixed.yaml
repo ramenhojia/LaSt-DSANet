@@ -1,0 +1,59 @@
+# = configs/sp_exp1_classification_fixed.yaml (original DSANet protocol) except the lr schedule: paper's CosineAnnealingLR (T_max 10), lr 1e-4.
+experiment:
+  name: sp_cos_exp1_classification_fixed
+  fusion_target: classification
+  alpha_mode: fixed
+  alpha_init: 0.1
+  use_extra_projection: false
+features:
+  root: features/openai_vitb16
+  clip_model: ViT-B/16
+  last_topk: 98
+data:
+  split: sit
+  train:
+    list: lists/sit_trainall.csv
+  test:
+    list: lists/sit_test.csv
+    gt: lists/gt_sit_test.npy
+    gt_segment: lists/gt_segment_sit_test.npy
+    gt_label: lists/gt_label_sit_test.npy
+  val:
+    list: lists/sit_test.csv
+    gt: lists/gt_sit_test.npy
+    gt_segment: lists/gt_segment_sit_test.npy
+    gt_label: lists/gt_label_sit_test.npy
+dsanet:
+  embed_dim: 512
+  visual_length: 256
+  visual_width: 512
+  visual_head: 1
+  visual_layers: 1
+  attn_window: 64
+  prompt_prefix: 10
+  prompt_postfix: 10
+  classes_num: 5
+  max_epoch: 10
+  batch_size: 16
+  lr: 0.0001
+  scheduler_rate: 0.1
+  scheduler_milestones:
+  - 3
+  - 6
+  - 10
+  decoder_depth: 8
+  normal_selection_ratio: 0.8
+  num_prototypes: 16
+  DNP_use: true
+  text_adapt_until: 3
+  t_w: 0.1
+  temp: 5.0
+  loss2_weight: 1.1
+training:
+  seeds:
+  - 235
+  selection: best_val
+  eval_clear_text_cache: true
+  selection_metric: AP1
+  selection_split: test (original DSANet protocol)
+  lr_schedule: cosine

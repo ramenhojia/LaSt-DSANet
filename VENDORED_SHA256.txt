@@ -1,0 +1,29 @@
+# Vendored, UNMODIFIED source files (sha256). Origins:
+#  dsanet/            <- ~/research/WSVAD/DSANet/src (MVS DSANet)
+#  third_party/vadclip <- ~/research/WSVAD/VadCLIP (preprocess.py + src/clip; original MVS feature extraction)
+#  third_party/last_vit <- github.com/ChengShiest/LAST-ViT @ cdeb884 visualization/visualize_patch_score_distribution.py
+c3f1c09abe0a0d9c429e0d47f2b8d4a4ec09dbd11eec3d7dd9846babd717e43b  dsanet/clip/clip.py
+d7930eb290ebed432116795c91473200d098451a94c0aedd4ae0f934f97955e8  dsanet/clip/__init__.py
+7b40a72e75c659b9de2e53bdb25b51551fb11eeb2849b48865718375cf380dc1  dsanet/clip/model.py
+d1b09f10ed3d1e2c343619cb98cbfacb92363dd8607526a43aa7fe2d60d15bad  dsanet/clip/simple_tokenizer.py
+6ae6d129c0e1c4871005f63f684dace8091db8a42fb8e6ed56a6d3768b2d1c2d  dsanet/crop.py
+93b94c4541c38c1420d691ece8f54427c14c26caa57c2adef9e8ec3a8a59b4e4  dsanet/model.py
+0b225875f8d7aef0f5095b66502d167b7664943887d6c21a29d15b12869e8499  dsanet/mvs1_option.py
+81b39062fbdc9ac70f3f8792347270bcc365fdd661cbb4e3757914210df5da0c  dsanet/mvs1_test.py
+5a58523dc807219b081473c4b723a2370495965ce676ce9c27eabc70c40fd752  dsanet/mvs1_train.py
+ea28efec023f9c5aa4309bca1d08b6f5495b5fd9266e838b8c73184526d44156  dsanet/utils/adapter_modules.py
+b31f0538bcd5c109d06ccab2b27a20775c5c54f4aeb730118fc13eb8bd655c1b  dsanet/utils/dataset.py
+47f0628bd9e8197744420dc90a07a0afac20320f32ad85bef95aba6aa2202fa5  dsanet/utils/descriptions.py
+704c8c094177bdf1e20a36a076d459f1903a206621d46228d585e092f5d8f9e9  dsanet/utils/dnp_vision_transformer.py
+c611146028749a3b9581e39837d2150efd9f00d9862bdf550f0911886337e074  dsanet/utils/layers.py
+d182abec527998bffbdc66eb2d051251d02598675dc43181228b84fe9576c74e  dsanet/utils/mvs1_detectionMAP.py
+d06d25a7c1aa9717fb73283783fd862b73e613a4eaae67c0427fe3e2115aed6e  dsanet/utils/StableAdamW.py
+0c1e47c6da8a9489b9bc61b06629f243259945785dd19e31f7cefb6cac2f0040  dsanet/utils/tools.py
+d2340548f1bbf14871389a4654727b1d45f0c6841fc8e5c23b1cf5a3f59dbb36  dsanet/utils/ucf_detectionMAP.py
+57a5afc73fd56aab20d2de22db9b2dd95c2f874fc69dd8ab9d632cde76c8481e  dsanet/utils/xd_detectionMAP.py
+17c0a6fac4eacf8f886d4750ef44730c5ed1af73595c68439979cd5e085a0e90  third_party/last_vit/visualize_patch_score_distribution.py
+31a8b678ec448a95e611a6742b2051566d2ea3440dfa28b77b3db034211d93d2  third_party/vadclip/preprocess.py
+c3f1c09abe0a0d9c429e0d47f2b8d4a4ec09dbd11eec3d7dd9846babd717e43b  third_party/vadclip/src/clip/clip.py
+d7930eb290ebed432116795c91473200d098451a94c0aedd4ae0f934f97955e8  third_party/vadclip/src/clip/__init__.py
+7b40a72e75c659b9de2e53bdb25b51551fb11eeb2849b48865718375cf380dc1  third_party/vadclip/src/clip/model.py
+d1b09f10ed3d1e2c343619cb98cbfacb92363dd8607526a43aa7fe2d60d15bad  third_party/vadclip/src/clip/simple_tokenizer.py
